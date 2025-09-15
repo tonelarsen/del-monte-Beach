@@ -1,0 +1,483 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Waves,
+  Camera,
+  CalendarDays,
+  Newspaper,
+  Home,
+  TrafficCone,
+  Wifi,
+  Settings as SettingsIcon,
+  Bell,
+  ExternalLink,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+
+const SETTINGS = {
+  siteTitle: "Del Monte Beach Neighbors",
+  heroTagline:
+    "Local surf, cams, events, and neighborhood info—by and for the community.",
+  liveCamUrl:
+    "https://www.youtube.com/embed/live_stream?channel=UC4R8DWoMoI7CAwX8_LjQHig&autoplay=1&mute=1",
+  surfForecastUrl:
+    "https://www.surf-forecast.com/breaks/Del-Monte-Beach/forecasts/latest",
+  coords: { lat: 36.6, lon: -121.876 },
+  noaaTideStation: "9413450",
+  cityNewsUrl: "https://monterey.org/Newsroom/News-List",
+  cityEventsUrl: "https://monterey.org/Activities/Events",
+  roadworkUrl: "https://quickmap.dot.ca.gov/",
+  cityPublicWorksUrl: "https://monterey.org/Departments/Public-Works",
+  homesForSaleUrl: "https://www.redfin.com/city/13014/CA/Monterey/",
+  rentalsUrl: "https://www.zillow.com/monterey-ca/rentals/",
+};
+
+function Header() {
+  return (
+    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+        <a href="#top" className="text-base font-semibold tracking-tight">
+          {SETTINGS.siteTitle}
+        </a>
+        <div className="hidden gap-6 md:flex">
+          <a href="#surf" className="text-sm text-muted-foreground hover:text-foreground">Surf & Cam</a>
+          <a href="#events" className="text-sm text-muted-foreground hover:text-foreground">Events & News</a>
+          <a href="#homes" className="text-sm text-muted-foreground hover:text-foreground">Homes</a>
+          <a href="#traffic" className="text-sm text-muted-foreground hover:text-foreground">Traffic</a>
+          <a href="#about" className="text-sm text-muted-foreground hover:text-foreground">About</a>
+        </div>
+        <a href="#alerts">
+          <Button size="sm" className="rounded-xl"><Bell className="mr-2 h-4 w-4"/>Local alerts</Button>
+        </a>
+      </nav>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="relative overflow-hidden">
+      <div className="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1520975908058-8b7aa07c3ccb?q=80&w=1600&auto=format&fit=crop"
+          alt="Del Monte Beach dunes at golden hour"
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/65" />
+      </div>
+      <div className="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
+        <motion.h1
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl"
+        >
+          {SETTINGS.siteTitle}
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.05 }}
+          className="mt-4 max-w-2xl text-lg/7 text-white/90"
+        >
+          {SETTINGS.heroTagline}
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="mt-8 flex flex-wrap items-center gap-3"
+        >
+          <a href="#surf" className="no-underline">
+            <Button size="lg" className="rounded-2xl">
+              Check surf & cam
+            </Button>
+          </a>
+          <a href="#events" className="no-underline">
+            <Button variant="secondary" size="lg" className="rounded-2xl">
+              See local happenings
+            </Button>
+          </a>
+          <div className="ml-2 flex items-center gap-2">
+            <Badge variant="secondary" className="bg-white/90 text-gray-900">For locals</Badge>
+            <Badge variant="secondary" className="bg-white/90 text-gray-900">Neighborhood‑run</Badge>
+            <Badge variant="secondary" className="bg-white/90 text-gray-900">Ad‑free</Badge>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function SurfAndCam() {
+  const [camUrl, setCamUrl] = useState(SETTINGS.liveCamUrl);
+  return (
+    <section id="surf" className="mx-auto max-w-6xl px-6 py-12">
+      <div className="mb-4 flex items-center gap-2">
+        <Waves className="h-6 w-6" />
+        <h2 className="text-2xl font-semibold">Surf conditions & live cam</h2>
+      </div>
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card className="rounded-2xl">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Camera className="h-5 w-5" /> Live cam
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="aspect-video w-full overflow-hidden rounded-xl">
+              <iframe
+                title="Del Monte Beach Live Cam"
+                src={camUrl}
+                className="h-full w-full"
+                allow="autoplay; encrypted-media"
+                loading="lazy"
+              />
+            </div>
+            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+              <Wifi className="h-4 w-4" />
+              <span>Paste a different public cam URL:</span>
+              <input
+                className="flex-1 rounded-md border bg-background px-2 py-1 text-xs"
+                placeholder="https://... (YouTube, Vimeo, etc.)"
+                value={camUrl}
+                onChange={(e) => setCamUrl(e.target.value)}
+              />
+            </div>
+            <a
+              className="inline-flex items-center gap-2 text-xs underline-offset-2 hover:underline text-muted-foreground"
+              href={SETTINGS.surfForecastUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Surf forecast (external) <ExternalLink className="h-4 w-4" />
+            </a>
+          </CardContent>
+        </Card>
+
+        <LiveOceanPanel />
+      </div>
+    </section>
+  );
+}
+
+function NeighborhoodFeed() {
+  return (
+    <section id="events" className="mx-auto max-w-6xl px-6 py-12">
+      <div className="mb-4 flex items-center gap-2">
+        <CalendarDays className="h-6 w-6" />
+        <h2 className="text-2xl font-semibold">Neighborhood events & news</h2>
+      </div>
+      <Tabs defaultValue="events">
+        <TabsList className="rounded-2xl">
+          <TabsTrigger value="events">Events</TabsTrigger>
+          <TabsTrigger value="news">News</TabsTrigger>
+        </TabsList>
+        <TabsContent value="events" className="mt-6">
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card className="rounded-2xl">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><CalendarDays className="h-5 w-5"/> Upcoming</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm text-muted-foreground">
+                <ul className="list-disc pl-5">
+                  <li>Beach cleanup — first Saturday monthly, 9:00 AM @ boardwalk.</li>
+                  <li>Neighborhood watch meetup — third Thursday, 6:00 PM @ park tables.</li>
+                  <li>Community potluck — last Sunday, 4:00 PM (bring a dish!).</li>
+                </ul>
+                <p className="text-xs">Replace this list with your shared Google Calendar or Eventbrite embeds.</p>
+              </CardContent>
+            </Card>
+            <Card className="rounded-2xl">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><SettingsIcon className="h-5 w-5"/> How to submit</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-muted-foreground">
+                Email your event flyer or details and we'll add it. Or maintain a shared calendar and link it here.
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+        <TabsContent value="news" className="mt-6">
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card className="rounded-2xl">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><Newspaper className="h-5 w-5"/> City/official</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm text-muted-foreground">
+                <a className="inline-flex items-center gap-2 underline-offset-2 hover:underline" href={SETTINGS.cityNewsUrl} target="_blank" rel="noreferrer">Monterey newsroom <ExternalLink className="h-4 w-4"/></a>
+                <a className="inline-flex items-center gap-2 underline-offset-2 hover:underline" href={SETTINGS.cityEventsUrl} target="_blank" rel="noreferrer">City events calendar <ExternalLink className="h-4 w-4"/></a>
+                <p className="text-xs">Consider embedding an RSS widget or copying headlines manually each week.</p>
+              </CardContent>
+            </Card>
+            <Card className="rounded-2xl">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><Newspaper className="h-5 w-5"/> Community posts</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-muted-foreground">
+                <ul className="list-disc pl-5">
+                  <li>Lost & found: set of keys near Surf Way boardwalk.</li>
+                  <li>Seeking: extra hands for dune replanting next month.</li>
+                  <li>FYI: coyotes spotted by the dunes at dusk—leash pets.</li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+      </Tabs>
+    </section>
+  );
+}
+
+function RealEstate() {
+  return (
+    <section id="homes" className="mx-auto max-w-6xl px-6 py-12">
+      <div className="mb-4 flex items-center gap-2">
+        <Home className="h-6 w-6" />
+        <h2 className="text-2xl font-semibold">Homes in the neighborhood</h2>
+      </div>
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card className="rounded-2xl">
+          <CardHeader>
+            <CardTitle>For sale</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm text-muted-foreground">
+            <p>Live search links to your preferred portals:</p>
+            <a className="inline-flex items-center gap-2 underline-offset-2 hover:underline" href={SETTINGS.homesForSaleUrl} target="_blank" rel="noreferrer">Open listings near Del Monte Beach <ExternalLink className="h-4 w-4"/></a>
+            <p className="text-xs">Note: Many portals block iframes; linking out is the most reliable.</p>
+          </CardContent>
+        </Card>
+        <Card className="rounded-2xl">
+          <CardHeader>
+            <CardTitle>Rentals</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm text-muted-foreground">
+            <a className="inline-flex items-center gap-2 underline-offset-2 hover:underline" href={SETTINGS.rentalsUrl} target="_blank" rel="noreferrer">Open rentals search <ExternalLink className="h-4 w-4"/></a>
+            <p className="text-xs">You can also embed your own Google Sheet of local listings by contact.</p>
+          </CardContent>
+        </Card>
+      </div>
+    </section>
+  );
+}
+
+function TrafficConstruction() {
+  return (
+    <section id="traffic" className="mx-auto max-w-6xl px-6 py-12">
+      <div className="mb-4 flex items-center gap-2">
+        <TrafficCone className="h-6 w-6" />
+        <h2 className="text-2xl font-semibold">Traffic & construction</h2>
+      </div>
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card className="rounded-2xl">
+          <CardHeader>
+            <CardTitle>Live maps</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2 text-sm text-muted-foreground">
+            <a className="inline-flex items-center gap-2 underline-offset-2 hover:underline" href={SETTINGS.roadworkUrl} target="_blank" rel="noreferrer">Caltrans QuickMap (incidents, closures) <ExternalLink className="h-4 w-4"/></a>
+            <a className="inline-flex items-center gap-2 underline-offset-2 hover:underline" href="https://maps.google.com" target="_blank" rel="noreferrer">Google Maps traffic layer <ExternalLink className="h-4 w-4"/></a>
+          </CardContent>
+        </Card>
+        <Card className="rounded-2xl">
+          <CardHeader>
+            <CardTitle>City updates</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2 text-sm text-muted-foreground">
+            <a className="inline-flex items-center gap-2 underline-offset-2 hover:underline" href={SETTINGS.cityPublicWorksUrl} target="_blank" rel="noreferrer">Monterey Public Works bulletins <ExternalLink className="h-4 w-4"/></a>
+            <p className="text-xs">Add weekly construction summaries here (road closures, detours, beach access notes).</p>
+          </CardContent>
+        </Card>
+      </div>
+    </section>
+  );
+}
+
+function AboutFooter() {
+  return (
+    <footer id="about" className="border-t bg-gradient-to-b from-background to-muted/30">
+      <div className="mx-auto max-w-6xl px-6 py-10">
+        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
+          <div>
+            <p className="text-lg font-semibold">{SETTINGS.siteTitle}</p>
+            <p className="text-sm text-muted-foreground">Del Monte Beach • Monterey, CA</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Badge variant="secondary">Community‑run</Badge>
+            <Badge variant="secondary">Unofficial</Badge>
+          </div>
+        </div>
+        <Separator className="my-4" />
+        <p className="text-xs text-muted-foreground">
+          Info here is provided by neighbors. Always verify posted beach and road signage; conditions change quickly.
+        </p>
+      </div>
+    </footer>
+  );
+}
+
+function LiveOceanPanel() {
+  const { lat, lon } = SETTINGS.coords;
+  const [tides, setTides] = React.useState([]);
+  const [astro, setAstro] = React.useState(null);
+  const [forecast, setForecast] = React.useState(null);
+  const [waterTempF, setWaterTempF] = React.useState(null);
+  const [error, setError] = React.useState(null);
+
+  React.useEffect(() => {
+    const today = new Date();
+    const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
+    const fmt = (d) => d.toISOString().slice(0, 10).replace(/-/g, "");
+
+    const tideUrl = `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&begin_date=${fmt(today)}&end_date=${fmt(tomorrow)}&datum=MLLW&station=${SETTINGS.noaaTideStation}&time_zone=lst_ldt&interval=h&units=english&format=json`;
+    const sunUrl = `https://api.sunrise-sunset.org/json?lat=${lat}&lng=${lon}&formatted=0`;
+    const pointsUrl = `https://api.weather.gov/points/${lat},${lon}`;
+    const tempUrl = `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_temperature&date=latest&station=${SETTINGS.noaaTideStation}&time_zone=lst_ldt&units=english&format=json`;
+
+    const fetchJson = async (url, opts = {}) => {
+      const res = await fetch(url, {
+        ...opts,
+        headers: {
+          Accept: "application/json",
+          ...(opts.headers || {}),
+        },
+      });
+      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+      return res.json();
+    };
+
+    (async () => {
+      try {
+        const [tideJ, sunJ, pointsJ, tempJ] = await Promise.all([
+          fetchJson(tideUrl),
+          fetchJson(sunUrl),
+          fetchJson(pointsUrl),
+          fetchJson(tempUrl).catch(() => null),
+        ]);
+
+        setTides(Array.isArray(tideJ?.predictions) ? tideJ.predictions : []);
+        setAstro(sunJ?.status === "OK" ? sunJ.results : null);
+
+        const forecastUrl = pointsJ?.properties?.forecast;
+        if (forecastUrl) {
+          const grid = await fetchJson(forecastUrl);
+          setForecast(grid?.properties?.periods || null);
+        }
+
+        const wt = tempJ?.data?.[0]?.v;
+        setWaterTempF(wt ? Number(wt) : null);
+      } catch (e) {
+        setError(e.message);
+      }
+    })();
+  }, []);
+
+  const fmtTime = (iso) =>
+    new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+  return (
+    <Card className="rounded-2xl">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <SettingsIcon className="h-5 w-5" /> Live local data (auto)
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="grid gap-4 text-sm text-muted-foreground">
+        {error && <p className="text-red-600">Couldn't load some feeds: {error}</p>}
+
+        <div className="grid gap-3 md:grid-cols-3">
+          <Card className="rounded-xl">
+            <CardHeader>
+              <CardTitle className="text-base">Sunrise / Sunset</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {astro ? (
+                <div className="space-y-1">
+                  <p>Sunrise: <b>{fmtTime(astro.sunrise)}</b></p>
+                  <p>Sunset: <b>{fmtTime(astro.sunset)}</b></p>
+                </div>
+              ) : (
+                <p>Loading…</p>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-xl">
+            <CardHeader>
+              <CardTitle className="text-base">Weather (NWS)</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {forecast ? (
+                <ul className="space-y-1">
+                  {forecast.slice(0, 3).map((p) => (
+                    <li key={p.number}>
+                      <b>{p.name}</b>: {p.shortForecast}, {p.temperature}°{p.temperatureUnit}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>Loading…</p>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-xl">
+            <CardHeader>
+              <CardTitle className="text-base">Water temperature</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {waterTempF != null ? (
+                <p>Latest: <b>{waterTempF.toFixed(1)} °F</b></p>
+              ) : (
+                <p>Loading…</p>
+              )}
+              <a
+                className="mt-2 inline-flex items-center gap-2 text-xs underline-offset-2 hover:underline"
+                href={`https://tidesandcurrents.noaa.gov/stationhome.html?id=${SETTINGS.noaaTideStation}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                NOAA station {SETTINGS.noaaTideStation} <ExternalLink className="h-4 w-4" />
+              </a>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div>
+          <p className="mb-2 text-xs uppercase tracking-wide text-muted-foreground">Next tide hours (MLLW)</p>
+          {tides && tides.length > 0 ? (
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {tides.slice(0, 8).map((pt) => (
+                <div key={pt.t} className="rounded-lg border p-2 text-xs">
+                  <div className="font-medium">{new Date(pt.t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</div>
+                  <div>{parseFloat(pt.v).toFixed(1)} ft</div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p>Loading…</p>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+export default function DelMonteNeighbors() {
+  return (
+    <div className="min-h-screen bg-background text-foreground" id="top">
+      <Header />
+      <main>
+        <Hero />
+        <SurfAndCam />
+        <NeighborhoodFeed />
+        <RealEstate />
+        <TrafficConstruction />
+        <AboutFooter />
+      </main>
+    </div>
+  );
+}
